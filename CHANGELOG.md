@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### flowfreq v0.30.0
+
+The pin moves from v0.29.0 to v0.30.0. What the app shows can change in two places:
+
+- Ungaged page: a basin over two or more regression regions is now averaged in flow, weighted by area, in every
+  state (35 states averaged in logarithms before), so its estimate changes and is never lower than before. A basin
+  in one region does not change. An urban basin refused for exceeding a rural set's impervious limit (GA, NC, SC,
+  MS, TN) is still refused; the message now names the state's urban sets.
+- Gage page: the flow-duration curve uses Weibull's plotting position, i/(n+1), in place of linear interpolation,
+  so its values move slightly, most at the ends of the curve.
+
+The rest of the release (a Bulletin 17B chat tool, Lyne-Hollick and water-year baseflow fixes, report fixes)
+adds or fixes things the app does not call. Montana now refuses a basin weighted across SIR 2020-5142's
+channel-width methods; the app reaches those sets only if StreamStats places a basin in regions of two methods.
+
 ### flowfreq v0.29.0
 
 The pin moves from v0.28.1 to v0.29.0. What the app shows can change on the ungaged page only:
