@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### flowfreq v0.31.1
+
+The pin moves from v0.30.0 to v0.31.1 (v0.31.0 and the v0.31.1 fixes of a whole-repository review). What the app
+shows can change in these places:
+
+- Gage page: a Bulletin 17C fit now matches peakfq 8.1.0 where it did not, for records of more than 150 years
+  (systematic plus historic), for skews that reach -1.41 or pass +3, and where the confidence limits fell back to
+  the symmetric formula (off by up to 3,520 % on the worst record). A station number without its leading zero is
+  now caught by the regulated-record refusal. The stationarity screen no longer reports p ~ 0 on the noise records
+  where Hamed-Rao's variance factor fell to zero or below.
+- Ungaged page: a basin less than half in the state no longer blends a state's alternative equation sets
+  (Arizona's 1 % flow was 66 % high). A region name whose words match more than one region is refused with the
+  candidates listed, where it took the first match. In Georgia and the Carolinas, `Urban 2014 HR1 large` flags a
+  basin under 0.1 percent impervious as extrapolation.
+
+The rest (perception thresholds with code-7 peaks, NaN skew and year refusals, StreamStats batch stops, report
+file names, the Bulletin 17B comparison with PeakFQ's printed output) is in parts of the library the app does not
+reach, or refuses inputs the app does not send.
+
 ### flowfreq v0.30.0
 
 The pin moves from v0.29.0 to v0.30.0. What the app shows can change in two places:
