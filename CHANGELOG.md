@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### flowfreq v0.31.2
+
+The pin moves from v0.31.1 to v0.31.2, a patch with one fix that matters here: flowfreq now requires
+numpy>=1.24.1. numpy 1.23.x bundles OpenBLAS 0.3.20, which solves linear systems wrong on CPUs it identifies as
+Cooperlake (AVX-512 machines such as AMD EPYC 9V45/9V74), with no error. The gage page's Bulletin 17C skew MSE and
+confidence limits, and the stationarity screen, go through those solves. An install that resolves to a current
+numpy (a fresh deploy does) never had the fault; the floor keeps an environment still on numpy 1.23 from running
+it. The patch's other fix (identical sub-daily peak hours) is in a part of the library the app does not reach.
+
 ### flowfreq v0.31.1
 
 The pin moves from v0.30.0 to v0.31.1 (v0.31.0 and the v0.31.1 fixes of a whole-repository review). What the app
