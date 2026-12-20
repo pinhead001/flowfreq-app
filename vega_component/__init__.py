@@ -49,7 +49,7 @@ def chart_args(
     text = json.dumps(spec, sort_keys=True, default=str)
     return {
         "spec": json.loads(text),
-        "spec_id": hashlib.sha1(text.encode("utf-8")).hexdigest(),
+        "spec_id": hashlib.sha256(text.encode("utf-8")).hexdigest(),
         "resizable": list(resizable),
         "height": int(height),
     }

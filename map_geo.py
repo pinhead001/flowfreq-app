@@ -250,4 +250,4 @@ def geojson_hash(feature: Dict[str, Any]) -> str:
     The map uses it to skip re-uploading a basin it already holds.
     """
     text = json.dumps(feature["geometry"]["coordinates"], separators=(",", ":"))
-    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]

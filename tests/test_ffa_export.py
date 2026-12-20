@@ -177,3 +177,18 @@ class TestComparisonWithFailedFit:
         refused = df[df["Site No"] == "01426500"].iloc[0]
         assert refused["100-yr Flow (cfs)"] == ""
         assert refused["100-yr Flow/DA (cfs/sq mi)"] == "N/A"
+
+
+def test_comparison_csv_finds_a_100yr_interval_with_float_noise(mock_ffa):
+    mock_ffa["quantile_df"]["Return Interval (yr)"] = (
+        mock_ffa["quantile_df"]["Return Interval (yr)"].astype(float) + 1e-9
+    )
+    zf, buf = _make_zip()
+    with zf:
+        export_comparison_csv(
+            zf,
+            {"1": {"site_name": "Noisy", "drainage_area_sqmi": 100.0, "ffa_results": mock_ffa}},
+        )
+    with zipfile.ZipFile(buf) as zr:
+        df = pd.read_csv(io.StringIO(zr.read("comparison_summary.csv").decode()))
+    assert df["100-yr Flow (cfs)"].iloc[0] == 20000

@@ -23,7 +23,7 @@ def test_args_carry_the_spec_and_the_brushes_to_resize():
     args = vega_component.chart_args(_chart(3), resizable=["period"], height=300)
     assert args["resizable"] == ["period"] and args["height"] == 300
     assert args["spec"]["params"][0]["name"] == "period"
-    assert re.fullmatch(r"[0-9a-f]{40}", args["spec_id"])
+    assert re.fullmatch(r"[0-9a-f]{64}", args["spec_id"])
 
 
 def test_a_daily_record_is_not_cut_at_altairs_row_limit():

@@ -1018,6 +1018,15 @@ REFUSALS = [
         "regulated (Cannonball River)",
     ),
     (
+        # The regulation note need not end the message: a trailing line used to
+        # defeat the old ``(.*)$`` and drop the name.
+        RegulatedDelineationError(
+            "StreamStats delineation warning: REGULATED: CANNONBALL RIVER\nsee the report"
+        ),
+        "regulated",
+        "regulated (Cannonball River)",
+    ),
+    (
         UnsnappablePointError("StreamStats could not snap (55.39, -131.19) in region 'AK'"),
         "unsnappable",
         "not on StreamStats' stream network",
@@ -1045,6 +1054,12 @@ def test_delineation_refusals_read_plainly(monkeypatch, exc, kind, text):
     out = ungaged_ui.run_delineation(44.4, -85.7, "MI")
     assert out["kind"] == kind
     assert text in out["error"]
+
+
+def test_regulated_message_with_long_whitespace_is_handled():
+    exc = RegulatedDelineationError("REGULATED:" + " " * 50_000 + "x")
+    out = ungaged_ui.streamstats_refusal(exc, "ND")
+    assert out["kind"] == "regulated" and "(X)" in out["error"]
 
 
 def test_unsupported_region_names_the_state():

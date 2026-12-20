@@ -289,7 +289,7 @@ def streamstats_refusal(exc: Exception, state: str) -> Optional[Dict[str, str]]:
             "detail": str(exc),
         }
     if isinstance(exc, RegulatedDelineationError):
-        found = re.search(r"REGULATED:?\s*(.*)$", str(exc), re.IGNORECASE)
+        found = re.search(r"REGULATED:?(.*)", str(exc), re.IGNORECASE)
         what = found.group(1).strip().title() if found and found.group(1).strip() else ""
         return {
             "error": (
