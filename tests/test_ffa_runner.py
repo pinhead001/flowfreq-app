@@ -108,3 +108,18 @@ class TestFormatQuantileDf:
 
         # Flow with commas
         assert df["Flow (cfs)"].iloc[2] == "23,159"
+
+    def test_return_intervals_tolerate_float_noise(self):
+        # Intervals computed as 1/AEP are rarely exact; int() would truncate 99.999... to 99.
+        raw = pd.DataFrame(
+            {
+                "Return Interval (yr)": [1.4999999999, 1 / 0.5, 1 / 0.01],
+                "AEP (%)": [0.667, 0.50, 0.01],
+                "Flow (cfs)": [1.0, 2.0, 3.0],
+                "Lower 90% CI": [1.0, 2.0, 3.0],
+                "Upper 90% CI": [1.0, 2.0, 3.0],
+            }
+        )
+        raw.loc[2, "Return Interval (yr)"] = 99.99999999
+        df = format_quantile_df(raw)
+        assert list(df["Return Interval (yr)"]) == ["1.5", "2", "100"]

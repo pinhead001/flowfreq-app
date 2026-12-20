@@ -9,6 +9,8 @@ that have no use for these column headings.
 
 from __future__ import annotations
 
+import math
+
 import pandas as pd
 
 
@@ -109,7 +111,7 @@ def format_quantile_df(quantile_df: pd.DataFrame) -> pd.DataFrame:
     df = quantile_df.copy()
 
     df["Return Interval (yr)"] = df["Return Interval (yr)"].apply(
-        lambda x: "1.5" if x == 1.5 else f"{int(x)}"
+        lambda x: "1.5" if math.isclose(x, 1.5) else f"{round(x)}"
     )
 
     df["AEP (%)"] = df["AEP (%)"].apply(lambda x: f"{x * 100:.1f}%")

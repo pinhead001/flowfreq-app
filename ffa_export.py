@@ -6,6 +6,7 @@ import io
 import logging
 from typing import Any, Dict, Optional
 
+import numpy as np
 import pandas as pd
 
 from ffa_runner import skew_source_label
@@ -119,7 +120,7 @@ def export_comparison_csv(
             and "Return Interval (yr)" in quantile_df.columns
             and "Flow (cfs)" in quantile_df.columns
         ):
-            mask = quantile_df["Return Interval (yr)"] == 100.0
+            mask = np.isclose(quantile_df["Return Interval (yr)"].astype(float), 100.0)
             matched = quantile_df.loc[mask, "Flow (cfs)"]
             if len(matched) > 0:
                 flow_100 = matched.iloc[0]

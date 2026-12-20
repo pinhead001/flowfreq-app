@@ -175,7 +175,10 @@ function exportTiles(service, ids) {
 const WATER_FONT = ["Noto Sans Italic"];
 // The component's own folder, for files served next to this page: MapLibre wants an
 // absolute glyphs URL, and new URL() would escape its {fontstack}/{range} placeholders.
-const HERE = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
+const HERE = (() => {
+  const path = location.origin + location.pathname;
+  return path.slice(0, path.lastIndexOf("/") + 1);
+})();
 const DETAIL_ZOOM = 5.5;  // when water_detail.geojson is fetched
 const GAGE_MINZOOM = 8;
 const GAGE_MAX_RECORDS = 10000;  // paging stops here; a z8 view in the East holds ~2000
