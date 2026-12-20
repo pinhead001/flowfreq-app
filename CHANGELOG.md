@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### flowfreq v0.34.0
+
+The pin moves from v0.31.2 to v0.34.0. What reaches the app:
+
+- **Regional skew in MT, ND, SD and WY ("Published regional study" on the gage page) is Bulletin 17B Plate I,
+  SE 0.55,** as USGS applies it there (SIR 2025-5019; SIR 2018-5046): the generalized skew USGS tabulated
+  for the gage, else Plate I at the gage's location. Western Montana gages used to get the Pacific Northwest
+  study's -0.07; the rest of these states had no published value. The parameters table's skew source reads
+  "MT Bulletin 17B Plate I" (not "... study"), and the advisory notes that Bulletin 17C does not recommend
+  Plate I.
+- From 0.32.0: native EMA confidence limits are kept monotone toward both tails (48 of 1,519 random records
+  moved), and new refusals of invalid inputs (a zero or negative regional skew MSE, duplicate water years,
+  negative peaks, NaN basin characteristics). flowfreq now requires pandas>=2.2 and scipy>=1.10.
+- From 0.33.0: SonarQube fixes; `run_ffa` names a fit that left no results.
+
 ### flowfreq v0.31.2
 
 The pin moves from v0.31.1 to v0.31.2, a patch with one fix that matters here: flowfreq now requires
