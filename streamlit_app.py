@@ -129,8 +129,10 @@ def resolve_skew_choice(
     }
     if skew_source == SKEW_SOURCE_PUBLISHED:
         rs = lookup_published_skew(site_no)
+        # A Plate I value (MT, ND, SD, WY) is a map reading, not a regional study.
+        plate_i = rs.skew_region.startswith("Bulletin 17B Plate I")
         info.update(
-            note=f"{rs.state} {rs.skew_region} study",
+            note=f"{rs.state} {rs.skew_region}" + ("" if plate_i else " study"),
             citation=rs.citation,
             advisory=rs.advisory,
             skew=rs.skew,

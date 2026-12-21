@@ -268,6 +268,25 @@ class TestSkewSource:
         assert result["skew_info"]["citation"].startswith("Mastin")
         assert result["parameters"]["skew_note"] == "WA Pacific Northwest study"
 
+    def test_plate_i_value_is_not_called_a_study(self, app_module, monkeypatch):
+        from flowfreq.regional_skew import RegionalSkew
+
+        rs = RegionalSkew(
+            state="MT",
+            skew_region="Bulletin 17B Plate I",
+            skew=-0.189,
+            skew_mse=0.3025,
+            citation="Sando and McCarthy, 2018, SIR 2018-5046",
+            advisory="BULLETIN 17B PLATE I: ...",
+        )
+        monkeypatch.setattr(app_module, "lookup_published_skew", lambda site_no: rs)
+        spy = _RunFfaSpy()
+        monkeypatch.setattr(app_module, "run_ffa", spy)
+        result = _fit(app_module, skew_source=app_module.SKEW_SOURCE_PUBLISHED)
+        assert spy.calls[0]["regional_skew_se"] == pytest.approx(0.55)
+        assert result["parameters"]["skew_note"] == "MT Bulletin 17B Plate I"
+        assert result["skew_info"]["advisory"].startswith("BULLETIN 17B PLATE I")
+
     def test_unavailable_study_is_an_error_not_a_fallback(self, app_module, monkeypatch):
         from flowfreq.regional_skew import RegionalSkewUnavailable
 
