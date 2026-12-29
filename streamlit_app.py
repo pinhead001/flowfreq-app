@@ -486,7 +486,7 @@ _configure_api_key()
 
 
 st.set_page_config(
-    page_title="USGS Hydrograph-erator",
+    page_title="Hydrograph-erator",
     page_icon=":ocean:",
     layout="wide",
 )
@@ -625,7 +625,7 @@ if current_page != "flowfrequency":
     st.stop()
 
 # The Flow Frequency page. The map and gage pages above carry their own headers.
-st.title("USGS Hydrograph-erator")
+st.title("Hydrograph-erator")
 st.markdown(
     "Generate daily flow plots for USGS gages using [flowfreq](https://github.com/pinhead001/flowfreq)"
 )
