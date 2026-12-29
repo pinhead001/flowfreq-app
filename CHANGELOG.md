@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### flowfreq v0.34.1
+
+The pin moves from v0.34.0 to v0.34.1, a patch release with one fix that reaches the app:
+
+- **Dams in the basin (the change-point events on the gage page) are counted from the whole National
+  Inventory of Dams again.** In late December 2026 NID's national GeoPackage download held a fraction of the
+  inventory (about 6,500 of 92,700 dams), and flowfreq cached it as the whole, so a basin's dams could be
+  missing. flowfreq now refuses a download with fewer than 80,000 dams and reads NID's national CSV instead.
+  A cached copy written from the short download is replaced the next time the inventory is loaded.
+
 ### flowfreq v0.34.0
 
 The pin moves from v0.31.2 to v0.34.0. What reaches the app:
