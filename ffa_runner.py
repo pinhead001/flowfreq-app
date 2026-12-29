@@ -34,9 +34,9 @@ def format_parameters_df(params: dict) -> pd.DataFrame:
             "Mean (log10)": [_fmt_skew(params.get("mean_log", 0))],
             "Std Dev (log10)": [_fmt_skew(params.get("std_log", 0))],
             "Station Skew": [_fmt_skew(params.get("skew_station", 0))],
-            "Weighted Skew": [_fmt_skew(params.get("skew_weighted", 0))],
             # None under station-skew-only: there is no regional skew to show.
             "Regional Skew": [_fmt_skew(params.get("regional_skew", 0))],
+            "Weighted Skew": [_fmt_skew(params.get("skew_weighted", 0))],
             "Skew Source": [skew_source_label(params)],
             "PILF Threshold (cfs)": [f"{threshold:,.0f} ({source})" if threshold > 0 else "none"],
             # peakfq's gbnlow: every row censored below the cut, gap years included.
